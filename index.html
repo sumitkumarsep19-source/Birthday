@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Poppins, system-ui, -apple-system,
+  "Segoe UI","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+}
+
+body{background:black;overflow-x:hidden}
+
+/* PAGES */
+.page{
+  display:none;
+  width:100vw;
+  height:100vh;
+  position:relative;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background-size:cover;
+  background-position:center;
+}
+.page.active{display:flex}
+
+/* MESSAGE BOX */
+ .message-box{
+  background: rgba(255,182,193,0.35); /* thoda transparent */
+  backdrop-filter: blur(1px); /* thoda blur effect */
+  padding: 15px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(255,105,180,0.25);
+  max-width: 90%;
+  max-height: 60%; /* fixed height for scrolling */
+  overflow-y: auto; /* vertical scroll enabled */
+  scrollbar-width: thin; /* Firefox */
+}
+
+/* Optional: scrollbar style for Webkit browsers */
+.message-box::-webkit-scrollbar {
+  width: 6px;
+}
+.message-box::-webkit-scrollbar-thumb {
+  background: rgba(255,105,180,0.7);
+  border-radius: 3px;
+}
+
+/* TEXT */
+.text-white{color:#fff}
+.text-pink{color:#ffb6c1}
+.text-gold{color:#ffd6a5}
+.text-purple{color:#e0c3fc}
+
+/* BUTTONS */
+.btn{
+  padding:10px 20px;
+  border-radius:25px;
+  border:none;
+  background:#ff6fae;
+  color:#fff;
+  font-size:14px;
+  cursor:pointer;
+}
+
+/* NAV */
+.nav-buttons{
+  position:fixed;
+  bottom:15px;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  padding:0 20px;
+  z-index:999;
+}
+
+/* PAGE 1 */
+#cake-wrap{width:260px;position:relative}
+#cake{width:100%}
+#candle{
+  width:28px;
+  position:absolute;
+  top:-35px;
+  left:50%;
+  transform:translateX(-50%);
+  cursor:pointer;
+}
+#knife{
+  width:130px;
+  position:absolute;
+  bottom:40px;
+  left:50%;
+  transform:translateX(-50%);
+  display:none;
+  touch-action:none;
+}
+#gift{
+  width:110px;
+  display:none;
+  margin-top:25px;
+  cursor:pointer;
+}
+
+/* MEMORY BOXES */
+.memory-box{
+  position:absolute;
+  width:150px;
+  height:190px;
+  background:rgba(255,182,193,.35);
+  backdrop-filter:blur(4px);
+  border-radius:18px;
+  padding:8px;
+  box-shadow:0 6px 20px rgba(255,105,180,.25);
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+}
+.memory-box img{
+  width:100%;
+  height:70%;
+  object-fit:cover;
+  border-radius:12px;
+}
+.memory-box p{
+  font-size:12px;
+  margin-top:6px;
+  max-height:60px;
+  overflow:auto;
+  text-align:center;
+}
+
+.memory-box.tr{top:8%;right:5%}
+.memory-box.center{top:50%;left:50%;transform:translate(-50%,-50%)}
+.memory-box.bl{bottom:8%;left:5%}
+
+/* HEART */
+.heart-btn{
+  width:55px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1" style="background-image:url('https://i.imghippo.com/files/moSR8968xQ.jpg')">
+  <div id="cake-wrap">
+    <img id="cake" src="https://i.imghippo.com/files/iXwq2899YZ.png">
+    <img id="candle" src="https://i.imghippo.com/files/JyOd9574jzw.png">
+  </div>
+
+  <img id="knife" src="https://i.imghippo.com/files/NoX7266ic.png">
+  <img id="gift" src="https://i.imghippo.com/files/Tuf3124HI.png">
+
+  <div class="message-box" id="wishBox" style="display:none">
+    <p class="text-pink"></p>
+    <button class="btn" onclick="goPage(2)">Next</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2" style="background-image:url('https://i.imghippo.com/files/DEGh8080HrU.png')">
+  <div class="message-box">
+    <p class="text-white">Happiest Birthday to my future begum jaanðŸ˜˜ I love you so much my sweet heart may Allah always bless you with lots of happiness and prosperity ðŸ’ž and happiness ðŸ˜Š happiest birthday ðŸ¥³ app hamesa khush raho Allah tala apko achi mukam dain ap achi sehath dain ap apni family ke sath hamesa khus rahen mai meri dua hamesha apke sath rahnge jana mai bta nhi sakta ki aaj ka din mere liye kitte special hai mere begum jii allah tala apke har murade pure kare apke sapne pure kare apki ankho Mai kabhi bhi ansu na ane de allah se mai hamesa dua krta hu aur karta rahunga meri begum jii ðŸ¤²ameen ameen ameen ðŸ’žðŸ˜˜allah tala hame ese hi sath rakhe Alla tala please mujhe apke pass jaldi se jald bheje please mai koi ni mujhe apke sath apki birthday celebrat karne ka mauka de ap meri begum jii rahein ðŸŒ· aur main apka sohar jii ðŸ¥°apke liye mai cake aur dher sari chocolate gift lekr aur ham sath mai cake cut kare aur sath mai tab chocolate ko kha sake phir sath mai ham ese apki birthday celebrat kare ðŸŒšðŸ¤¤âœ¨ameen ameen ameen Allah tala hame sath mai Birthday celebrat kra sake ameen ameen ameen ðŸ’žðŸŒ·ðŸ¤²  koi ni abhi hm pass nhi hai to koi baat nhi inshallah hm Alla tala ki dua se jrur ham ane wale kuch nest years mai jrur sath rahnge meri jaan ðŸ˜˜ðŸŒ·mai dua karunga apki din har din acha jaye ap apki sari overthink khatam ho jaye ap ki sari tension dur ho jaye ap ki sari blaye dur ho jaye ameen ameen ðŸ¤²ðŸŒ· hm dono ese hi sath rahe i am really sorry ager mene apko kabhi nai yar mene apko bohot hi hurt Kiya ho to sorry mamma ap mujhe maf kr doge i know hotie mamma ðŸŒšðŸŒ·ðŸ’žsorry yar mai bohot bohot bohot hi kads khus hu mai bta nhi sakta ham ese hi hamesa khus rahe sorry mee apko gussa dilay jo bhi meri harkate hai uns sb kr liye and and Happy Birthday my love ðŸ’•ðŸ˜˜hame jo lamah sath guzare mai kabhi nhi bhul sakta allah tala ese hi khusi khusi sath rakhe ameen ameen ameen ðŸ¤²ðŸŒ·</p>
+  </div>
+  <div class="nav-buttons">
+    <button class="btn" onclick="goPage(1)">Back</button>
+    <button class="btn" onclick="goPage(3)">Next</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3" style="background-image:url('https://i.imghippo.com/files/SYyX2171wak.png')">
+
+  <div class="memory-box tr">
+    <img src="https://i.imghippo.com/files/IIaG9387A.jpg">
+    <p class="text-white"></p>
+  </div>
+
+  <div class="memory-box center">
+    <img src="PASTE_MEMORY2_IMAGE">
+    <p class="text-pink"></p>
+  </div>
+
+  <div class="memory-box bl">
+    <img src="PASTE_MEMORY3_IMAGE">
+    <p class="text-gold"></p>
+  </div>
+
+  <div class="nav-buttons">
+    <img class="heart-btn" src="https://i.imghippo.com/files/mEc3922XXk.png" onclick="goPage(4)">
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4" style="background-image:url('https://i.imghippo.com/files/zbqG8163H.png')">
+  <div class="message-box">
+    <p class="text-pink"></p>
+  </div>
+  <div class="nav-buttons">
+    <button class="btn" onclick="goPage(3)">Back</button>
+    <button class="btn" onclick="goPage(5)">Next</button>
+  </div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5" style="background-image:url('https://i.imghippo.com/files/XFAv4203nLA.png')">
+  <div class="message-box">
+    <p class="text-purple"></p>
+  </div>
+  <div class="nav-buttons">
+    <button class="btn" onclick="goPage(4)">Back</button>
+    <button class="btn" onclick="goPage(6)">Next</button>
+  </div>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="page6" style="background-image:url('https://i.imghippo.com/files/ZlOD6795TJk.png')">
+  <div class="message-box">
+    <p class="text-pink"></p>
+  </div>
+  <div class="nav-buttons">
+    <button class="btn" onclick="goPage(5)">Back</button>
+  </div>
+</div>
+
+<script>
+let currentPage=1;
+function goPage(n){
+  document.getElementById('page'+currentPage).classList.remove('active');
+  document.getElementById('page'+n).classList.add('active');
+  currentPage=n;
+}
+
+/* PAGE 1 LOGIC */
+const candle=document.getElementById('candle');
+const knife=document.getElementById('knife');
+const cake=document.getElementById('cake');
+const gift=document.getElementById('gift');
+const wishBox=document.getElementById('wishBox');
+let drag=false;
+
+candle.onclick=()=>{
+  candle.style.display='none';
+  knife.style.display='block';
+};
+
+knife.addEventListener('touchstart',()=>drag=true);
+document.addEventListener('touchend',()=>drag=false);
+
+document.addEventListener('touchmove',e=>{
+  if(!drag||currentPage!==1)return;
+  const t=e.touches[0];
+  knife.style.left=t.clientX-65+'px';
+  knife.style.top=t.clientY-30+'px';
+  const c=cake.getBoundingClientRect();
+  const k=knife.getBoundingClientRect();
+  if(k.left>c.left&&k.right<c.right&&k.top>c.top&&k.bottom<c.bottom){
+    drag=false;
+    gift.style.display='block';
+  }
+});
+
+gift.onclick=()=>{
+  gift.style.display='none';
+  wishBox.style.display='block';
+};
+</script>
+
+</body>
+      </html>
